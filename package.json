@@ -1,0 +1,76 @@
+{
+  "name": "dsh-meme-manager",
+  "version": "0.3.1",
+  "description": "DSH 表情包管理器，支持导入 AstrBot 表情包与语义元数据、AI 搜图发图和图库管理。",
+  "icon": "icon.jpg",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "anim.js",
+    "client.js",
+    "cordis.patch.yml",
+    "docs/",
+    "icon.jpg",
+    "index.js",
+    "locale/",
+    "memes.js",
+    "qq-resize.js",
+    "memes/",
+    "panel.html",
+    "AGENTS.md",
+    ".dsh/skills/",
+    "astrbot-pack.js",
+    "webdav-sync.js",
+    "bin/"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.5"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-meme",
+    "deepseek-harness",
+    "meme",
+    "emoticon",
+    "sticker"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "bin": {
+    "dsh-meme-tui": "bin/dsh-meme-tui.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sukabing/dsh-meme-manager.git"
+  },
+  "homepage": "https://github.com/Sukabing/dsh-meme-manager",
+  "bugs": {
+    "url": "https://github.com/Sukabing/dsh-meme-manager/issues"
+  }
+}
