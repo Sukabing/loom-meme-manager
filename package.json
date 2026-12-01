@@ -67,10 +67,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sukabing/dsh-meme-manager.git"
+    "url": "git+https://github.com/Sukabing/loom-meme-manager.git"
   },
-  "homepage": "https://github.com/Sukabing/dsh-meme-manager",
+  "homepage": "https://github.com/Sukabing/loom-meme-manager",
   "bugs": {
-    "url": "https://github.com/Sukabing/dsh-meme-manager/issues"
+    "url": "https://github.com/Sukabing/loom-meme-manager/issues"
   }
 }

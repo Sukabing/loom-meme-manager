@@ -14,7 +14,7 @@
 
 ## 安装
 
-需要 Node.js ≥ 22.13 和 DeepSeek Harness。下载 [GitHub Release](https://github.com/Sukabing/dsh-meme-manager/releases/latest) 的插件包，或在源码目录运行 `npm pack` 后用同样的命令安装。
+需要 Node.js ≥ 22.13 和 DeepSeek Harness。下载 [GitHub Release](https://github.com/Sukabing/loom-meme-manager/releases/latest) 的插件包，或在源码目录运行 `npm pack` 后用同样的命令安装。
 
 ```sh
 dsh plugin --profile web add ./dsh-meme-manager-0.3.1.tgz
