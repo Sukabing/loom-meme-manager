@@ -4,7 +4,7 @@ import { readFile, stat, writeFile } from 'node:fs/promises'
 import { createInterface, emitKeypressEvents } from 'node:readline'
 import { setTimeout as delay } from 'node:timers/promises'
 
-const help = '用法：dsh-meme-tui [http://127.0.0.1:3080]\n也可设置 DSH_MEME_URL。需先运行 DSH Web，支持 --no-open。'
+const help = '用法：loom-meme-tui [http://127.0.0.1:3080]\n也可设置 DSH_MEME_URL。需先运行 DSH Web，支持 --no-open。'
 if (process.argv.includes('--help')) {
   console.log(help)
   process.exit(0)

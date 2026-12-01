@@ -63,7 +63,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "bin": {
-    "dsh-meme-tui": "bin/dsh-meme-tui.js"
+    "loom-meme-tui": "bin/loom-meme-tui.js"
   },
   "repository": {
     "type": "git",

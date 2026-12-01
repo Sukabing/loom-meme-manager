@@ -24,7 +24,7 @@ dsh web --no-open
 如目标 profile 已安装 `dsh-meme` 或 `dsh-expression`，先移除旧包。两个版本共用 Cordis 插件 ID 和本地数据目录。DSH 宿主运行后，在另一终端打开管理器：
 
 ```sh
-"${DSH_HOME:-$HOME/.dsh}/profiles/web/node_modules/.bin/dsh-meme-tui"
+"${DSH_HOME:-$HOME/.dsh}/profiles/web/node_modules/.bin/loom-meme-tui"
 ```
 
 默认连接本机 `http://127.0.0.1:3080`。端口不同时，将实际地址作为 TUI 第一个参数，或设置 `DSH_MEME_URL`。客户端无需浏览器，仍通过 DSH Web 宿主访问图库服务。
