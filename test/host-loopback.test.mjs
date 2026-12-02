@@ -62,7 +62,7 @@ const ctx = {
 }
 
 const mod = await import('../index.js')
-mod.apply(ctx, {})
+mod.apply(ctx, { webManagement: true })
 
 const ROUTES = {
   '图片路由': 'prefix /dsh-memes',

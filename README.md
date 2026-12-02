@@ -29,6 +29,8 @@ dsh web --no-open
 
 默认连接本机 `http://127.0.0.1:3080`。端口不同时，将实际地址作为 TUI 第一个参数，或设置 `DSH_MEME_URL`。客户端无需浏览器，仍通过 DSH Web 宿主访问图库服务。
 
+默认提供终端管理。需要浏览器菜单时，在 profile 的 `cordis.patch.yml` 中为 `dsh-expression` 设置 `webManagement: true`。
+
 ## 图库管理
 
 - 用 Tab 切换「图库／表情／发现」，方向键选择，Enter 打开图库或安装市场包。用 `/` 搜索，PgUp / PgDn 翻页。

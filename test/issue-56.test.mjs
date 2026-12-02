@@ -45,6 +45,7 @@ const ctx = {
 process.env.DSH_MEME_TRUSTED_HOSTS = 'env.example.com:8443,[::2]'
 const mod = await import('../index.js')
 mod.apply(ctx, {
+  webManagement: true,
   memeRoot: packDir,
   allowedHosts: ['conf.example.org', 'https://Trail.Example.com/some/path'],
 })

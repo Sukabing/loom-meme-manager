@@ -3312,22 +3312,23 @@ export function apply(ctx, config) {
       },
     }), 'dsh-expression: /dsh-memes-export 导出 ZIP')
 
-    // 自包含管理面板页面(无构建链、重启不丢)。
-    ctx.effect(() => webServer.register({
-      kind: 'exact',
-      path: '/memes-panel',
-      handler(req, res) {
-        if (denyNonLoopback(req, res, allowLanAccess())) return
-        try {
-          const html = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'panel.html'))
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
-          res.end(html)
-        } catch (error) {
-          res.writeHead(500, { 'Content-Type': 'text/plain' })
-          res.end('panel.html 缺失: ' + (error instanceof Error ? error.message : String(error)))
-        }
-      },
-    }), 'dsh-expression: /memes-panel 管理面板')
+    if (config?.webManagement === true) {
+      ctx.effect(() => webServer.register({
+        kind: 'exact',
+        path: '/memes-panel',
+        handler(req, res) {
+          if (denyNonLoopback(req, res, allowLanAccess())) return
+          try {
+            const html = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'panel.html'))
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
+            res.end(html)
+          } catch (error) {
+            res.writeHead(500, { 'Content-Type': 'text/plain' })
+            res.end('panel.html 缺失: ' + (error instanceof Error ? error.message : String(error)))
+          }
+        },
+      }), 'dsh-expression: /memes-panel 管理面板')
+    }
     // 对话里表情包小图展示:只限制 /dsh-memes 图片,避免大图贴脸,不影响其他 UI。
     // 选择器必须用 src*= 子串匹配:send_meme 返回的是绝对 URL
     // (http://host:port/dsh-memes/...),src^= 前缀匹配只对相对路径生效,
@@ -3348,6 +3349,7 @@ export function apply(ctx, config) {
     } catch (error) {
       console.error('[dsh-expression] tapIndex 失败:', error instanceof Error ? error.message : String(error))
     }
-    console.log('[dsh-expression] 管理 API: /dsh-memes-api , 管理面板: /memes-panel , 小图 CSS 已注入(' + memeSize + 'px)')
+    console.log('[dsh-expression] 管理 API: /dsh-memes-api' +
+      (config?.webManagement === true ? '，浏览器面板: /memes-panel' : '，终端: loom-meme-tui'))
   }
 }

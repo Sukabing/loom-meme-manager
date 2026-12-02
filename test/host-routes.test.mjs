@@ -76,7 +76,7 @@ const EXPECTED = [
 ]
 
 test('首次挂载:4 条路由 + tapIndex 都注册上了', () => {
-  mod.apply(ctx, {})
+  mod.apply(ctx, { webManagement: true })
   assert.deepEqual([...routes.keys()].sort(), [...EXPECTED].sort())
   assert.equal(taps.length, 1, '小图 CSS 的 tapIndex 应注册一次')
 })
@@ -89,7 +89,7 @@ test('卸载后路由全部摘掉(不留垃圾,也不依赖进程重启)', () =>
 
 test('再次挂载不抛 duplicate route —— 关掉再打开能正常用(issue #20)', () => {
   // 修复前:这里会抛 webserver: duplicate exact route "/dsh-memes-api"
-  mod.apply(ctx, {})
+  mod.apply(ctx, { webManagement: true })
   assert.deepEqual([...routes.keys()].sort(), [...EXPECTED].sort())
   assert.equal(taps.length, 1)
 })
@@ -98,7 +98,7 @@ test('反复关-开多次都稳(issue 里说"只取决于第几次挂载",所以
   for (let i = 0; i < 3; i++) {
     unload()
     assert.deepEqual([...routes.keys()], [])
-    mod.apply(ctx, {})
+    mod.apply(ctx, { webManagement: true })
     assert.deepEqual([...routes.keys()].sort(), [...EXPECTED].sort())
   }
   unload()
@@ -107,11 +107,22 @@ test('反复关-开多次都稳(issue 里说"只取决于第几次挂载",所以
 test('tapIndex 注入的小图 CSS 打了 data-plugin=dsh-meme(issue #32)', () => {
   // 这条从文档加载起就存在,不打标记就是「无主 style」:任何模块物化时都会把它认领走,
   // 那个模块一变更就被连标签删掉 → 表情包大图贴脸,而且极难查。
-  mod.apply(ctx, {})
+  mod.apply(ctx, { webManagement: true })
   assert.equal(taps.length, 1)
   const html = taps[0]('<!doctype html><html><head></head><body></body></html>')
   assert.ok(html.includes('<style data-plugin="dsh-meme">'), '注入的 <style> 必须带归属标记:' + html.slice(0, 200))
   assert.ok(html.includes('img[src*="/dsh-memes/"]'), '限高规则本身不能变')
   assert.ok(html.includes(String(160) + 'px!important'), '默认尺寸仍是 160px')
   unload()
+})
+
+
+test('默认只注册 TUI API 和图片路由', () => {
+  unload()
+  try {
+    mod.apply(ctx, {})
+    assert.deepEqual([...routes.keys()].sort(), EXPECTED.filter((route) => route !== 'exact /memes-panel').sort())
+  } finally {
+    unload()
+  }
 })
